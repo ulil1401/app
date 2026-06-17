@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Inventori</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+    
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: white;
+      padding: 16px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .navbar h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    
+    .navbar-menu {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .navbar-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .navbar-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .navbar-btn.active {
+      background: white;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    h1 { color: #333; }
+    .card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #2563eb; color: white; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+    .refresh { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+    .refresh:hover { background: #1d4ed8; }
+    .empty { color: #64748b; text-align: center; padding: 40px; }
+    .actions button { margin-right: 4px; padding: 4px 8px; border-radius: 4px; border: none; cursor: pointer; font-size: 12px; }
+    .btn-small { font-size: 12px; padding: 4px 8px; }
+    .btn-success { background: #10b981; color: white; }
+    .btn-success:hover { background: #059669; }
+    .btn-dark { background: #2563eb; color: white; }
+    .btn-dark:hover { background: #1d4ed8; }
+    .btn-danger { background: #dc2626; color: white; }
+    .btn-outline { background: white; border: 1px solid #cbd5f5; color: #2563eb; }
+    .row-2col { display: flex; gap: 16px; flex-wrap: wrap; }
+    .row-2col .card { flex: 1 1 320px; }
+    input, textarea { width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #d4d4d4; margin-bottom: 8px; font-family: inherit; }
+    input:focus, textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    label { font-size: 13px; color: #4b5563; display: block; margin-top: 8px; font-weight: 500; }
+    
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .log-item {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+    .log-item.masuk { border-left-color: #10b981; }
+    .log-item.keluar { border-left-color: #f59e0b; }
+    .log-item.hapus { border-left-color: #dc2626; }
+    .log-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; margin-top: 8px; }
+    .log-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .log-toolbar label { margin: 0; }
+    .log-toolbar input[type="date"] {
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .log-hint { color: #64748b; font-size: 13px; }
+    .log-summary { color: #64748b; font-size: 13px; margin-bottom: 12px; }
+    
+    .finansial-card {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      border: 2px solid #e5e7eb;
+      transition: all 0.3s;
+    }
+    
+    .finansial-card:hover {
+      border-color: #2563eb;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+    
+    .finansial-card h3 { margin: 0 0 12px 0; color: #666; font-size: 14px; font-weight: 500; }
+    .finansial-card .amount { font-size: 32px; font-weight: bold; color: #2563eb; margin: 8px 0; }
+    .finansial-card .icon { font-size: 36px; margin-bottom: 8px; }
+    .stock-input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .pricelist-wrap {
+      max-height: 70vh;
+      overflow: auto;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .table-wrap { overflow-x: auto; }
+    .info-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    .info-card summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #1d4ed8;
+      list-style: none;
+    }
+    .info-card summary::-webkit-details-marker { display: none; }
+    .info-mini-icon {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    @media (max-width: 900px) {
+      .navbar-container { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .navbar-menu { width: 100%; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
+      .container { padding: 12px; }
+      th, td { padding: 8px; font-size: 12px; }
+      .stock-input-grid { grid-template-columns: 1fr; }
+      .finansial-card .amount { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="navbar-container">
+      <h1>📦 Inventori</h1>
+      <div class="navbar-menu">
+        <button class="navbar-btn active" onclick="switchNavTab('stok-tab')">📊 Stok</button>
+        <button class="navbar-btn" onclick="switchNavTab('log-tab')">📋 Log</button>
+        <button class="navbar-btn" onclick="switchNavTab('finansial-tab')">💰 Keuangan</button>
+        <button class="navbar-btn" onclick="switchNavTab('kontak-tab')">📞 Kontak</button>
+        <button class="navbar-btn" onclick="switchNavTab('pricelist-tab')">🏷️ Pricelist</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Tab Stok Inventori -->
+    <div id="stok-tab" class="tab-content active">
+      <div class="card">
+        <h2>Input Stok dari Website</h2>
+        <div class="stock-input-grid">
+          <div>
+            <label>Nama Barang *</label>
+            <input id="stockNama" placeholder="Contoh: Roti Burger Mini" />
+          </div>
+          <div>
+            <label>Kode Barang</label>
+            <input id="stockKode" placeholder="Contoh: RT-001" />
+          </div>
+          <div>
+            <label>Jumlah *</label>
+            <input id="stockJumlah" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label>Satuan</label>
+            <input id="stockSatuan" placeholder="pcs / kg / box" value="pcs" />
+          </div>
+          <div>
+            <label>Kategori</label>
+            <input id="stockKategori" placeholder="ROTI / SAYUR / DAGING" />
+          </div>
+          <div>
+            <label>Harga Beli</label>
+            <input id="stockHargaBeli" type="number" min="0" placeholder="Contoh: 1000" />
+          </div>
+          <div>
+            <label>Harga Jual</label>
+            <input id="stockHargaJual" type="number" min="0" placeholder="Contoh: 1300" />
+          </div>
+          <div>
+            <label>Keterangan</label>
+            <input id="stockKeterangan" placeholder="Opsional" />
+          </div>
+        </div>
+        <div style="margin-top: 10px; display:flex; gap:8px;">
+          <button class="refresh" onclick="saveStockFromWeb()">💾 Simpan Stok</button>
+          <button class="btn-small btn-outline" onclick="clearStockForm()">🧹 Reset Form</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Stok Inventori</h2>
+        <button class="refresh" onclick="loadStock()">🔄 Muat Ulang</button>
+        <div id="list" style="margin-top: 16px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab Log Transaksi -->
+    <div id="log-tab" class="tab-content">
+      <div class="card">
+        <h2>Log Transaksi</h2>
+        <div class="log-toolbar">
+          <label for="logFilterDate">Filter tanggal:</label>
+          <input type="date" id="logFilterDate" onchange="loadLogs()" />
+          <button class="refresh" onclick="loadLogs()">🔍 Cari</button>
+          <button class="btn-small btn-outline" onclick="clearLogDateFilter()">Semua tanggal</button>
+          <span class="log-hint">Menampilkan 10 log terbaru (urut tanggal)</span>
+        </div>
+        <div id="logList" style="margin-top: 16px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab Ringkasan Keuangan -->
+    <div id="finansial-tab" class="tab-content">
+      <div class="card">
+        <h2>💰 Ringkasan Keuangan</h2>
+        <button class="refresh" onclick="loadFinancialSummary()">🔄 Muat Ulang</button>
+        <div id="finansialSummary" style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab Kontak Pembelian -->
+    <div id="kontak-tab" class="tab-content">
+      <div class="row-2col">
+        <div class="card">
+          <h2>Tambah Kontak</h2>
+          <div style="margin-bottom: 12px;">
+            <label>Nama</label>
+            <input id="contactNama" placeholder="Nama pemasok / kontak" />
+            
+            <label>Telepon</label>
+            <input id="contactTelp" placeholder="08xxxxxxxxxx" />
+            
+            <label>Barang terkait</label>
+            <input id="contactBarang" placeholder="Nama / kode barang (opsional)" />
+            
+            <label>Email</label>
+            <input id="contactEmail" placeholder="email@contoh.com" />
+            
+            <label>Catatan</label>
+            <textarea id="contactCatatan" rows="3" placeholder="Keterangan / produk yang biasa dibeli"></textarea>
+            
+            <button class="refresh" style="width: 100%; margin-top: 8px;" onclick="saveContact()">➕ Simpan Kontak</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Daftar Kontak Pembelian</h2>
+          <div id="contactListFull" style="margin-top: 12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Pricelist -->
+    <div id="pricelist-tab" class="tab-content">
+      <div class="row-2col">
+        <div class="card">
+          <h2>Tambah Item Pricelist (Web/App)</h2>
+          <label>Kategori *</label>
+          <input id="plKategori" placeholder="Contoh: ROTI / SAYUR MAYUR / DAGING" />
+          <label>Nama Item *</label>
+          <input id="plNama" placeholder="Contoh: Roti Bun/burger Mini" />
+          <label>Satuan</label>
+          <input id="plSatuan" placeholder="Contoh: biji / kg / box" />
+          <label>Harga *</label>
+          <input id="plHarga" type="number" min="0" placeholder="Contoh: 1300" />
+          <label>Catatan</label>
+          <input id="plCatatan" placeholder="Opsional" />
+          <button class="refresh" style="width:100%; margin-top:8px;" onclick="savePricelistItem()">➕ Simpan Item</button>
+        </div>
+        <div class="card">
+          <h2><span class="info-mini-icon">i</span>Information</h2>
+          <div style="margin-bottom:10px;">
+            <label>Judul update</label>
+            <input id="infoJudul" placeholder="Contoh: Update kontak supplier buah" />
+            <label>Kontak update</label>
+            <input id="infoKontak" placeholder="Contoh: 0812xxxx / email" />
+            <label>Tipe barang</label>
+            <input id="infoTipe" placeholder="Contoh: Buah, Daging, Sayur" />
+            <label>Detail</label>
+            <textarea id="infoDetail" rows="3" placeholder="Isi update singkat"></textarea>
+            <button class="refresh" style="width:100%; margin-top:8px;" onclick="saveInfoUpdate()">💾 Simpan Information</button>
+          </div>
+          <div id="infoList"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Tabel Pricelist (Editable Harga)</h2>
+        <div class="table-wrap">
+          <div id="pricelistTable"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Log Perubahan Harga</h2>
+        <button class="refresh" onclick="loadPricelistLogs()">🔄 Muat Ulang</button>
+        <div id="pricelistLogTable" class="table-wrap" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // ====== TAB SWITCHING ======
+    function switchNavTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      // Remove active class from all buttons
+      document.querySelectorAll('.navbar-btn').forEach(el => el.classList.remove('active'));
+      // Show selected tab
+      document.getElementById(tabName).classList.add('active');
+      // Mark button as active
+      event.target.classList.add('active');
+      
+      // Load data for the tab
+      if (tabName === 'log-tab') loadLogs();
+      if (tabName === 'finansial-tab') loadFinancialSummary();
+      if (tabName === 'kontak-tab') loadContacts();
+      if (tabName === 'pricelist-tab') {
+        loadPricelist();
+        loadPricelistLogs();
+        loadInfoUpdates();
+      }
+    }
+
+    async function saveStockFromWeb() {
+      const nama = document.getElementById('stockNama').value.trim();
+      const kode = document.getElementById('stockKode').value.trim();
+      const jumlahRaw = document.getElementById('stockJumlah').value;
+      const satuan = document.getElementById('stockSatuan').value.trim();
+      const kategori = document.getElementById('stockKategori').value.trim();
+      const hargaBeliRaw = document.getElementById('stockHargaBeli').value;
+      const hargaJualRaw = document.getElementById('stockHargaJual').value;
+      const keterangan = document.getElementById('stockKeterangan').value.trim();
+
+      const jumlah = Number(jumlahRaw);
+      const hargaBeli = hargaBeliRaw === '' ? null : Number(hargaBeliRaw);
+      const hargaJual = hargaJualRaw === '' ? null : Number(hargaJualRaw);
+
+      if (!nama) {
+        alert('Nama barang wajib diisi');
+        return;
+      }
+      if (Number.isNaN(jumlah) || jumlah < 0) {
+        alert('Jumlah tidak valid');
+        return;
+      }
+      if (hargaBeli !== null && (Number.isNaN(hargaBeli) || hargaBeli < 0)) {
+        alert('Harga beli tidak valid');
+        return;
+      }
+      if (hargaJual !== null && (Number.isNaN(hargaJual) || hargaJual < 0)) {
+        alert('Harga jual tidak valid');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/stock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nama_barang: nama,
+            kode_barang: kode || null,
+            jumlah,
+            satuan: satuan || 'pcs',
+            kategori: kategori || null,
+            keterangan: keterangan || null,
+            harga_beli: hargaBeli,
+            harga_jual: hargaJual
+          })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal menyimpan stok');
+        alert('Stok berhasil disimpan');
+        clearStockForm();
+        loadStock();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    function clearStockForm() {
+      document.getElementById('stockNama').value = '';
+      document.getElementById('stockKode').value = '';
+      document.getElementById('stockJumlah').value = '0';
+      document.getElementById('stockSatuan').value = 'pcs';
+      document.getElementById('stockKategori').value = '';
+      document.getElementById('stockHargaBeli').value = '';
+      document.getElementById('stockHargaJual').value = '';
+      document.getElementById('stockKeterangan').value = '';
+    }
+
+    // ====== PRICELIST ======
+    async function savePricelistItem() {
+      const kategori = document.getElementById('plKategori').value.trim();
+      const namaItem = document.getElementById('plNama').value.trim();
+      const satuan = document.getElementById('plSatuan').value.trim();
+      const hargaRaw = document.getElementById('plHarga').value;
+      const catatan = document.getElementById('plCatatan').value.trim();
+      const harga = Number(hargaRaw);
+
+      if (!kategori || !namaItem || Number.isNaN(harga) || harga < 0) {
+        alert('Kategori, Nama Item, dan Harga wajib valid');
+        return;
+      }
+      try {
+        const res = await fetch('/api/pricelist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kategori,
+            nama_item: namaItem,
+            satuan: satuan || null,
+            harga,
+            catatan: catatan || null
+          })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal menyimpan item');
+        document.getElementById('plKategori').value = '';
+        document.getElementById('plNama').value = '';
+        document.getElementById('plSatuan').value = '';
+        document.getElementById('plHarga').value = '';
+        document.getElementById('plCatatan').value = '';
+        loadPricelist();
+        loadPricelistLogs();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function updatePricelistPrice(id) {
+      const input = document.getElementById(`pl_price_${id}`);
+      if (!input) return;
+      const harga = Number(input.value);
+      if (Number.isNaN(harga) || harga < 0) {
+        alert('Harga tidak valid');
+        return;
+      }
+      try {
+        const res = await fetch(`/api/pricelist/${id}/price`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ harga, sumber: 'web update harga' })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal update harga');
+        loadPricelist();
+        loadPricelistLogs();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function loadPricelist() {
+      const el = document.getElementById('pricelistTable');
+      if (!el) return;
+      try {
+        const res = await fetch('/api/pricelist');
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        const data = json.data || [];
+        if (data.length === 0) {
+          el.innerHTML = '<div class="empty">Pricelist belum ada.</div>';
+          return;
+        }
+        const grouped = data.reduce((acc, item) => {
+          const key = item.kategori || 'LAINNYA';
+          if (!acc[key]) acc[key] = [];
+          acc[key].push(item);
+          return acc;
+        }, {});
+
+        el.innerHTML = Object.keys(grouped).sort().map((kategori, idx) => `
+        <details class="info-card" ${kategori === 'SAYUR MAYUR' ? 'closed' : ''}>
+            <summary><span class="info-mini-icon">📂</span>${kategori} (${grouped[kategori].length} item)</summary>
+            <div class="table-wrap" style="margin-top:8px;">
+              <table>
+                <thead><tr><th>No</th><th>Nama</th><th>Harga</th><th>Satuan</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${grouped[kategori].map((r, idx2) => `
+                    <tr>
+                      <td>${idx2 + 1}</td>
+                      <td>${r.nama_item}</td>
+                      <td>
+                        <span id="pl_price_text_${r.id}">${formatRupiah(r.harga)}</span>
+                        <input id="pl_price_${r.id}" type="number" min="0" value="${Number(r.harga || 0)}" style="width:120px; display:none;" />
+                      </td>
+                      <td>${r.satuan || '-'}</td>
+                      <td>
+                        <button id="pl_btn_edit_${r.id}" class="btn-small btn-outline" onclick="enterEditPricelist(${r.id})">Edit</button>
+                        <button id="pl_btn_save_${r.id}" class="btn-small btn-success" style="display:none;" onclick="saveEditPricelist(${r.id})">Simpan</button>
+                        <button id="pl_btn_delete_${r.id}" class="btn-small btn-danger" style="display:none;" onclick="deletePricelist(${r.id})">Hapus</button>
+                        <button id="pl_btn_cancel_${r.id}" class="btn-small btn-outline" style="display:none;" onclick="cancelEditPricelist(${r.id})">Batal</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        `).join('');
+      } catch (e) {
+        el.innerHTML = '<div class="empty" style="color:#dc2626;">Gagal memuat pricelist: ' + e.message + '</div>';
+      }
+    }
+
+    function enterEditPricelist(id) {
+      const input = document.getElementById(`pl_price_${id}`);
+      const text = document.getElementById(`pl_price_text_${id}`);
+      if (!input || !text) return;
+      input.dataset.original = input.value;
+      input.style.display = '';
+      text.style.display = 'none';
+      document.getElementById(`pl_btn_edit_${id}`).style.display = 'none';
+      document.getElementById(`pl_btn_save_${id}`).style.display = '';
+      document.getElementById(`pl_btn_delete_${id}`).style.display = '';
+      document.getElementById(`pl_btn_cancel_${id}`).style.display = '';
+    }
+
+    function cancelEditPricelist(id) {
+      const input = document.getElementById(`pl_price_${id}`);
+      const text = document.getElementById(`pl_price_text_${id}`);
+      if (!input || !text) return;
+      if (input.dataset.original != null) input.value = input.dataset.original;
+      input.style.display = 'none';
+      text.style.display = '';
+      document.getElementById(`pl_btn_edit_${id}`).style.display = '';
+      document.getElementById(`pl_btn_save_${id}`).style.display = 'none';
+      document.getElementById(`pl_btn_delete_${id}`).style.display = 'none';
+      document.getElementById(`pl_btn_cancel_${id}`).style.display = 'none';
+    }
+
+    async function saveEditPricelist(id) {
+      const input = document.getElementById(`pl_price_${id}`);
+      if (!input) return;
+      const harga = Number(input.value);
+      if (Number.isNaN(harga) || harga < 0) {
+        alert('Harga tidak valid');
+        return;
+      }
+      await updatePricelistPrice(id);
+      cancelEditPricelist(id);
+    }
+
+    async function deletePricelist(id) {
+      if (!confirm('Hapus item pricelist ini?')) return;
+      try {
+        const res = await fetch(`/api/pricelist/${id}`, { method: 'DELETE' });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal hapus item');
+        loadPricelist();
+        loadPricelistLogs();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function loadPricelistLogs() {
+      const el = document.getElementById('pricelistLogTable');
+      if (!el) return;
+      try {
+        const res = await fetch('/api/pricelist/logs');
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        const data = json.data || [];
+        if (data.length === 0) {
+          el.innerHTML = '<div class="empty">Belum ada log perubahan harga.</div>';
+          return;
+        }
+        el.innerHTML = '<table><thead><tr><th>Waktu</th><th>Kategori</th><th>Item</th><th>Harga Lama</th><th>Harga Baru</th><th>Sumber</th></tr></thead><tbody>' +
+          data.map(l => `
+            <tr>
+              <td>${new Date(l.created_at).toLocaleString('id-ID')}</td>
+              <td>${l.kategori || '-'}</td>
+              <td>${l.nama_item || '-'}</td>
+              <td>${formatRupiah(l.harga_lama)}</td>
+              <td>${formatRupiah(l.harga_baru)}</td>
+              <td>${l.sumber || '-'}</td>
+            </tr>
+          `).join('') +
+          '</tbody></table>';
+      } catch (e) {
+        el.innerHTML = '<div class="empty" style="color:#dc2626;">Gagal memuat log harga: ' + e.message + '</div>';
+      }
+    }
+
+    // ====== INFO UPDATES ======
+    async function saveInfoUpdate() {
+      const judul = document.getElementById('infoJudul').value.trim();
+      const kontak = document.getElementById('infoKontak').value.trim();
+      const tipeBarang = document.getElementById('infoTipe').value.trim();
+      const detail = document.getElementById('infoDetail').value.trim();
+      if (!judul) {
+        alert('Judul update wajib diisi');
+        return;
+      }
+      try {
+        const res = await fetch('/api/info-updates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            judul,
+            kontak: kontak || null,
+            tipe_barang: tipeBarang || null,
+            detail: detail || null
+          })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal simpan info');
+        document.getElementById('infoJudul').value = '';
+        document.getElementById('infoKontak').value = '';
+        document.getElementById('infoTipe').value = '';
+        document.getElementById('infoDetail').value = '';
+        loadInfoUpdates();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function loadInfoUpdates() {
+      const el = document.getElementById('infoList');
+      if (!el) return;
+      try {
+        const res = await fetch('/api/info-updates');
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        const data = json.data || [];
+        if (data.length === 0) {
+          el.innerHTML = '<div class="empty">Belum ada information.</div>';
+          return;
+        }
+        el.innerHTML = data.map(info => `
+          <details class="info-card">
+            <summary><span class="info-mini-icon">i</span>${info.judul}</summary>
+            <div style="margin-top:8px; font-size:13px;">
+              <div><strong>Tipe Barang:</strong> ${info.tipe_barang || '-'}</div>
+              <div><strong>Kontak:</strong> ${info.kontak || '-'}</div>
+              <div><strong>Detail:</strong> ${info.detail || '-'}</div>
+              <div><strong>Update:</strong> ${new Date(info.created_at).toLocaleString('id-ID')}</div>
+            </div>
+          </details>
+        `).join('');
+      } catch (e) {
+        el.innerHTML = '<div class="empty" style="color:#dc2626;">Gagal memuat information: ' + e.message + '</div>';
+      }
+    }
+
+    async function loadStock() {
+      const el = document.getElementById('list');
+      try {
+        const res = await fetch('/api/stock');
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        const data = json.data || [];
+        if (data.length === 0) {
+          el.innerHTML = '<div class="empty">Belum ada data stok. Input dari aplikasi Android.</div>';
+          return;
+        }
+        el.innerHTML = '<table><thead><tr><th>No</th><th>Nama Barang</th><th>Kode</th><th>Jumlah</th><th>Satuan</th><th>Harga Beli</th><th>Harga Jual</th><th>Kategori</th><th>Tanggal</th><th>Edit Stok</th><th>Aksi</th></tr></thead><tbody>' +
+          data.map((r, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${r.nama_barang}</td>
+              <td>${r.kode_barang || '-'}</td>
+              <td>${r.jumlah}</td>
+              <td>${r.satuan || 'pcs'}</td>
+              <td>${formatRupiah(r.harga_beli)}</td>
+              <td>${formatRupiah(r.harga_jual)}</td>
+              <td>${r.kategori || '-'}</td>
+              <td>${new Date(r.created_at).toLocaleString('id-ID')}</td>
+              <td class="actions">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                  <button class="btn btn-sm btn-dark" onclick="decQty(${r.id})">-</button>
+                  <input id="qty_${r.id}" type="number" value="${r.jumlah}" style="width:50px; text-align:center;" />
+                  <button class="btn btn-sm btn-dark" onclick="incQty(${r.id})">+</button>
+                </div>
+              </td>
+              <td class="actions">
+                <button class="btn-small btn-success" onclick="saveQty(${r.id})">Simpan</button>
+                <button class="btn-small" style="background:#6366f1; color:white;" onclick="showLogs(${r.id})">📋 Log</button>
+                <button class="btn-small btn-danger" onclick="deleteStock(${r.id})">Hapus</button>
+              </td>
+            </tr>
+          `).join('') +
+          '</tbody></table>';
+      } catch (e) {
+        el.innerHTML = '<div class="empty" style="color:#dc2626;">Gagal memuat: ' + e.message + '</div>';
+      }
+    }
+
+    function formatRupiah(v) {
+      if (v == null || isNaN(v)) return '-';
+      try {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(v);
+      } catch {
+        return 'Rp ' + Number(v).toLocaleString('id-ID');
+      }
+    }
+
+    function decQty(id) {
+      const input = document.getElementById('qty_' + id);
+      if (!input) return;
+      let v = parseInt(input.value, 10);
+      if (isNaN(v)) v = 0;
+      v = v - 1;
+      if (v < 0) v = 0;
+      input.value = v;
+    }
+
+    function incQty(id) {
+      const input = document.getElementById('qty_' + id);
+      if (!input) return;
+      let v = parseInt(input.value, 10);
+      if (isNaN(v)) v = 0;
+      input.value = v + 1;
+    }
+
+    async function saveQty(id) {
+      const input = document.getElementById('qty_' + id);
+      if (!input) return;
+      let v = parseInt(input.value, 10);
+      if (isNaN(v) || v < 0) {
+        alert('Jumlah tidak valid');
+        return;
+      }
+      if (!confirm('Simpan jumlah stok menjadi ' + v + ' ?')) return;
+      try {
+        const res = await fetch('/api/stock/' + id, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jumlah: v })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal menyimpan stok');
+        loadStock();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function deleteStock(id) {
+      if (!confirm('Hapus stok ini?')) return;
+      try {
+        const res = await fetch('/api/stock/' + id, { method: 'DELETE' });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal menghapus');
+        loadStock();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function loadContacts() {
+      const el = document.getElementById('contactList');
+      const elFull = document.getElementById('contactListFull');
+      try {
+        const res = await fetch('/api/contacts');
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        const data = json.data || [];
+        if (data.length === 0) {
+          const emptyMsg = '<div class="empty">Belum ada kontak pemasok.</div>';
+          if (el) el.innerHTML = emptyMsg;
+          if (elFull) elFull.innerHTML = emptyMsg;
+          return;
+        }
+        const tableHtml = '<table><thead><tr><th>Barang</th><th>Nama</th><th>Telepon</th><th>Email</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody>' +
+          data.map(r => `
+            <tr>
+              <td>${r.barang || '-'}</td>
+              <td>${r.nama}</td>
+              <td>${r.telepon || '-'}</td>
+              <td>${r.email || '-'}</td>
+              <td>${r.catatan || '-'}</td>
+              <td><button class="btn-small btn-danger" onclick="deleteContact(${r.id})">Hapus</button></td>
+            </tr>
+          `).join('') +
+          '</tbody></table>';
+        if (el) el.innerHTML = tableHtml;
+        if (elFull) elFull.innerHTML = tableHtml;
+      } catch (e) {
+        const errMsg = '<div class="empty" style="color:#dc2626;">Gagal memuat kontak: ' + e.message + '</div>';
+        if (el) el.innerHTML = errMsg;
+        if (elFull) elFull.innerHTML = errMsg;
+      }
+    }
+
+    async function saveContact() {
+      const nama = document.getElementById('contactNama').value.trim();
+      const barang = document.getElementById('contactBarang').value.trim();
+      const telepon = document.getElementById('contactTelp').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const catatan = document.getElementById('contactCatatan').value.trim();
+      if (!nama) {
+        alert('Nama wajib diisi');
+        return;
+      }
+      try {
+        const res = await fetch('/api/contacts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nama, barang, telepon, email, catatan })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal menyimpan kontak');
+        document.getElementById('contactNama').value = '';
+        document.getElementById('contactBarang').value = '';
+        document.getElementById('contactTelp').value = '';
+        document.getElementById('contactEmail').value = '';
+        document.getElementById('contactCatatan').value = '';
+        loadContacts();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function deleteContact(id) {
+      if (!confirm('Hapus kontak ini?')) return;
+      try {
+        const res = await fetch('/api/contacts/' + id, { method: 'DELETE' });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal menghapus kontak');
+        loadContacts();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    // ====== LOG FUNCTIONS ======
+    function getLogQueryParams() {
+      const dateEl = document.getElementById('logFilterDate');
+      const params = new URLSearchParams({ limit: '10' });
+      if (dateEl && dateEl.value) params.set('date', dateEl.value);
+      return params;
+    }
+
+    function clearLogDateFilter() {
+      const dateEl = document.getElementById('logFilterDate');
+      if (dateEl) dateEl.value = '';
+      loadLogs();
+    }
+
+    function renderLogItems(data) {
+      return data.map(log => {
+        const logClass = (log.tipe_transaksi || '').toLowerCase();
+        return `
+          <div class="log-item ${logClass}">
+            <strong>${log.nama_barang || 'Item Deleted'}</strong> (${log.kode_barang || 'N/A'})
+            <div class="log-detail">
+              <div><strong>Tipe:</strong> ${log.tipe_transaksi}</div>
+              <div><strong>Jumlah:</strong> ${log.jumlah} ${log.satuan || 'pcs'}</div>
+              <div><strong>Sebelum:</strong> ${log.jumlah_sebelum ?? '-'} | <strong>Sesudah:</strong> ${log.jumlah_sesudah ?? '-'}</div>
+              <div><strong>Harga/Item:</strong> ${formatRupiah(log.harga_per_item)}</div>
+              <div><strong>Total:</strong> ${formatRupiah(log.total_harga)}</div>
+              <div><strong>Waktu:</strong> ${new Date(log.created_at).toLocaleString('id-ID')}</div>
+              <div><strong>Keterangan:</strong> ${log.keterangan || '-'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadLogs() {
+      const el = document.getElementById('logList');
+      const dateEl = document.getElementById('logFilterDate');
+      const dateLabel = dateEl && dateEl.value ? dateEl.value : '';
+      try {
+        const res = await fetch('/api/logs?' + getLogQueryParams().toString());
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        const data = json.data || [];
+        if (data.length === 0) {
+          el.innerHTML = '<div class="empty">' + (dateLabel ? 'Tidak ada log pada tanggal ' + dateLabel + '.' : 'Belum ada log transaksi.') + '</div>';
+          return;
+        }
+        const summary = dateLabel
+          ? `Log tanggal ${dateLabel} — ${data.length} entri (maks. 10 terbaru)`
+          : `${data.length} log terbaru (urut tanggal)`;
+        el.innerHTML = `<p class="log-summary">${summary}</p>` + renderLogItems(data);
+      } catch (e) {
+        el.innerHTML = '<div class="empty" style="color:#dc2626;">Gagal memuat log: ' + e.message + '</div>';
+      }
+    }
+
+    async function showLogs(stockId) {
+      const el = document.getElementById('logList');
+      document.getElementById('log-tab').classList.add('active');
+      document.getElementById('stok-tab').classList.remove('active');
+      document.getElementById('finansial-tab').classList.remove('active');
+      document.getElementById('kontak-tab').classList.remove('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-btn')[1].classList.add('active');
+
+      const dateEl = document.getElementById('logFilterDate');
+      const dateLabel = dateEl && dateEl.value ? dateEl.value : '';
+      try {
+        const params = getLogQueryParams();
+        const res = await fetch(`/api/stock/${stockId}/logs?` + params.toString());
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        const data = json.data || [];
+        if (data.length === 0) {
+          el.innerHTML = '<div class="empty">' + (dateLabel ? 'Tidak ada log pada tanggal ' + dateLabel + ' untuk item ini.' : 'Belum ada log untuk item ini.') + '</div>';
+          return;
+        }
+
+        const summary = dateLabel
+          ? `Log ${data[0].nama_barang || 'Item'} — tanggal ${dateLabel} (${data.length} entri)`
+          : `Log ${data[0].nama_barang || 'Item'} — 10 terbaru (${data.length} entri)`;
+        el.innerHTML = `<p class="log-summary">${summary}</p>` + renderLogItems(data);
+      } catch (e) {
+        el.innerHTML = '<div class="empty" style="color:#dc2626;">Gagal memuat log: ' + e.message + '</div>';
+      }
+    }
+
+    // ====== FINANCIAL SUMMARY ======
+    async function loadFinancialSummary() {
+      const el = document.getElementById('finansialSummary');
+      try {
+        const res = await fetch('/api/financial-summary');
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error);
+        
+        const data = json.data;
+        
+        el.innerHTML = `
+          <div class="finansial-card">
+            <div class="icon">🏭</div>
+            <h3>Nilai Stok di Gudang</h3>
+            <p style="color: #64748b; font-size: 13px; margin: 0;">Total harga stok yang tersimpan</p>
+            <div class="amount">${formatRupiah(data.nilai_gudang)}</div>
+            <small style="color: #999;">${data.jml_item_gudang} item</small>
+          </div>
+          <div class="finansial-card">
+            <div class="icon">📊</div>
+            <h3>Nilai Barang Terjual</h3>
+            <p style="color: #64748b; font-size: 13px; margin: 0;">Total harga barang yang sudah terjual</p>
+            <div class="amount">${formatRupiah(data.nilai_terjual)}</div>
+            <small style="color: #999;">${data.jml_item_terjual} item terjual</small>
+          </div>
+        `;
+      } catch (e) {
+        el.innerHTML = '<div class="empty" style="color:#dc2626;">Gagal memuat ringkasan: ' + e.message + '</div>';
+      }
+    }
+
+    loadStock();
+    loadContacts();
+    loadPricelist();
+    loadPricelistLogs();
+    loadInfoUpdates();
+    setInterval(loadStock, 10000);
+  </script>
+</body>
+</html>

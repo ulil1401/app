@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/tvItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:text="Item" />
+
+    <TextView
+        android:id="@+id/tvHarga"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Harga lama -> baru" />
+
+    <TextView
+        android:id="@+id/tvSumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sumber" />
+
+    <TextView
+        android:id="@+id/tvWaktu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Waktu" />
+
+</LinearLayout>
+

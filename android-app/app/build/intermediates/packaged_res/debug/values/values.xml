@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inventori Stok</string>
+    <string name="jumlah">Jumlah</string>
+    <string name="kategori">Kategori</string>
+    <string name="keterangan">Keterangan</string>
+    <string name="kode_barang">Kode Barang</string>
+    <string name="nama_barang">Nama Barang</string>
+    <string name="satuan">Satuan</string>
+    <string name="simpan">Simpan</string>
+    <string name="simpan_pengaturan">Simpan Pengaturan</string>
+    <string name="url_server">URL Server</string>
+    <string name="url_server_hint">http://192.168.1.100:3000</string>
+    <style name="Theme.InventoryStock" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#2563eb</item>
+        <item name="colorPrimaryVariant">#1d4ed8</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+    </style>
+</resources>

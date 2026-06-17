@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_item_contact.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_contact.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_item_pricelist_log.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_pricelist_log.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_item_info_update.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_info_update.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_activity_info_updates.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_info_updates.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/menu_main_menu.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/menu/main_menu.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_activity_settings.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_activity_pricelist.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_pricelist.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_item_pricelist.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_pricelist.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_activity_supplier_list.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_supplier_list.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-merged_res-33:/layout_activity_input_stock.xml.flat",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_input_stock.xml"
+    }
+]

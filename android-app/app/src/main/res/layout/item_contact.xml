@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/tvBarang"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Barang: -"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvNama"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nama: -" />
+
+    <TextView
+        android:id="@+id/tvKontak"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kontak: -" />
+
+    <Button
+        android:id="@+id/btnHapus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Hapus" />
+
+</LinearLayout>
+

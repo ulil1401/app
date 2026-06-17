@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/activity_pricelist.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_pricelist.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/item_info_update.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_info_update.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/item_contact.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_contact.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/item_pricelist_log.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_pricelist_log.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/activity_input_stock.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_input_stock.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/activity_supplier_list.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_supplier_list.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/activity_info_updates.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_info_updates.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/item_pricelist.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/item_pricelist.xml"
+    },
+    {
+        "merged": "com.example.inventorystock.app-mergeDebugResources-32:/layout/activity_settings.xml",
+        "source": "com.example.inventorystock.app-main-35:/layout/activity_settings.xml"
+    }
+]
